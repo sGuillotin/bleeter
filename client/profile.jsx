@@ -36,7 +36,10 @@ const ProfileData = (props) => {
         const loadDataFromServer = async () => {
             const response = await fetch('/getProfile');
             const data = await response.json();
-            setData(data.profileData);
+            // make sure we have the data before we bring it in!
+            if(data.profileData){
+                setData(data.profileData);
+            }
         };
         loadDataFromServer();
     }, [props.reloadData]);
@@ -54,7 +57,6 @@ const ProfileData = (props) => {
                 style={{display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr", gap: "15px", margin: "30px 0"}}>
             <div id="left" style={{placeSelf: "center end"}}>
                 <img src={profileData.img} alt={`${profileData.username}'s avatar`} />
-                {/* <img src="assets/img/bleeter-sheep.png" alt={`${profileData.username}'s avatar`} /> */}
             </div>
             <div id="right">
                 {/* {profileData.displayName}<br/> */}
