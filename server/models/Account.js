@@ -60,7 +60,7 @@ const AccountSchema = new mongoose.Schema({
 // Converts a doc to something we can store in redis later on.
 AccountSchema.statics.toAPI = (doc) => ({
   img: doc.img,
-  displayName: doc.displayName,
+  // displayName: doc.displayName,
   username: doc.username,
   _id: doc._id,
 });

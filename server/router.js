@@ -9,13 +9,15 @@ const router = (app) => {
     app.post('/login', mid.requiresSecure, mid.requiresLogout, controllers.Account.login);
     
     app.post('/signup', mid.requiresSecure, mid.requiresLogout, controllers.Account.signup);
+    app.post('/changePassword', mid.requiresSecure, mid.requiresLogout, controllers.Account.changePassword);
     
     app.get('/logout', mid.requiresLogin, controllers.Account.logout);
     
     app.get('/maker', mid.requiresLogin, controllers.Domo.makerPage);
     app.post('/maker', mid.requiresLogin, controllers.Domo.makeDomo);
     
-    app.get('/profile', mid.requiresLogin, controllers.Account.profilePage);
+    app.get('/profile', mid.requiresSecure, mid.requiresLogin, controllers.Account.profilePage);
+        // this now requires secure for changePassword to be secure
 
     // app.post('/levelup', mid.requiresLogin, controllers.Domo.levelUpDomos)
 

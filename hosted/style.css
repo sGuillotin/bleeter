@@ -47,6 +47,21 @@ nav:nth-child(1) {
     background-color: #66bdff;
 }
 
+
+
+/* button class for formatting */
+.button {
+    height: 50px;
+    width: 50px;
+    background-color: chartreuse;
+    border: 2px #70c21d;
+    border-radius: 8px;
+    place-self: center;
+}
+
+
+
+
 .domoForm {
     border: 2px solid #338acc;
     height: 40px;
