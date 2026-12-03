@@ -13,7 +13,9 @@ const getProfile = async (req, res) => {
     try {
         const account = await Account.findById(req.session.account._id).lean().exec();
         console.log("account found:\n", account);
-        return res.json(account);
+        req.session.account = Account.toAPI(account);
+        return res.json({redirect: '/profile'}); // although we're using a url route to do something, stay on the profile page
+        // return res.status(200).json(account);
     } catch (err) {
         console.log(err);
         return res.status(500).json({ error: 'Error retrieving account information. Please contact support.' });
@@ -81,12 +83,13 @@ const changePassword = async (req, res) => {
   const oldPass = `${req.body.pass2}`;
   const newPass = `${req.body.newPass}`;
 
-  const accountTest = getProfile();
-  console.log("getProfile()\n", accountTest);
 
-  console.log("req.session.account", req.session.account);
+  console.log("current account logged in, according to login()", req.session.account);
 
-  return res.status(400).json({message: 'test successful', data: {newPass} });
+  // return res.status(200).json({message: 'test successful', data: {newPass}});
+  // on success we don't need to send a 200, we actually want to redirect!
+  // otherwise, someone could refresh this page and resubmit their "change password" request over and over again...
+  return res.json({ redirect: '/profile' });
 
 
 

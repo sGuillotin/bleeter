@@ -10,11 +10,12 @@ const handlePasswordChange = (e, onPasswordChanged) => {
     
     // type old password --> check using mongo
     // just type new password --> instantly updated
+    
     //const username = e.target.querySelector('#user').value;
     //const oldPass = e.target.querySelector('#oldPass').value;
     const newPass = e.target.querySelector('#newPass').value;
 
-    // if nothing entered
+    // if nothing was entered
     if (!newPass) {
         helper.handleError('Please enter a new password!');
         return false;
@@ -37,12 +38,12 @@ const ChangePasswordForm = () => {
         <form
             id="changePasswordForm"
             name="changePasswordForm"
-            // onSubmit={(e) => handlePasswordChange(e, props.triggerReload)}
+            onSubmit={(e) => handlePasswordChange(e, props.triggerReload)}
             // onSubmit={handlePasswordChange(e)}
-            onSubmit={handlePasswordChange}
+            // onSubmit={handlePasswordChange}
             action="/changePassword"
             method="POST"
-            className="mainForm"
+            className="passwordForm"
         >
             <label htmlFor="username">Change Password: </label>
             <input id="newPass" type="text" name="newPass" placeholder="your new password" />
@@ -51,6 +52,7 @@ const ChangePasswordForm = () => {
     );
 };
 
+// const ProfileData = () => {
 const ProfileData = (props) => {
     const [profileData, setData] = useState({
         img: 'assets/img/bleeter-sheep.png',
@@ -70,7 +72,9 @@ const ProfileData = (props) => {
         };
         loadDataFromServer();
     }, [props.reloadData]);
+    
 
+    // const profileData = req.session.account;
 
     // display data - format here
     return (
@@ -94,6 +98,7 @@ const PageContent = () => {
         <div>
             <div id='profileHeader'>
                 <ProfileData reloadData={reloadData} />
+                {/* <ProfileData /> */}
             </div>
             <div id='changePasswordFormHolder'>
                 <ChangePasswordForm triggerReload={() => setReloadData(!reloadData)} />

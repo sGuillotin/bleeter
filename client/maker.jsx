@@ -72,6 +72,7 @@ const DomoList = (props) => {
         return (
             // TODO WATCH FOR ERROR - might be domo._id / domo.id
             // TODO set to author's pfp, etc
+            // use req.session.account!
             <div key={domo._id} className="domo">
                 <img src="/assets/img/domoface.jpeg" alt="domo face" className="domoFace" />
                 <h3 className="postContent">{domo.content}</h3>
