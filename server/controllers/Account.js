@@ -79,55 +79,47 @@ const signup = async (req, res) => {
 
 
 const changePassword = async (req, res) => {
-  const username = `${req.body.username}`;
-  const oldPass = `${req.body.pass2}`;
-  const newPass = `${req.body.newPass}`;
+  const username = req.session.account.username;
+  const oldPass = req.body.oldPass;
+  const newPass = req.body.newPass;
 
 
-  console.log("current account logged in, according to login()", req.session.account);
+  console.log("current req.session.account", req.session.account);
 
-  // return res.status(200).json({message: 'test successful', data: {newPass}});
-  // on success we don't need to send a 200, we actually want to redirect!
-  // otherwise, someone could refresh this page and resubmit their "change password" request over and over again...
-  return res.json({ redirect: '/profile' });
-
-
-
-    try {
-        const query = { authorId: req.session.account._id };
-        await Domo.updateMany(query, { $inc: { level: 1 } }).exec();
-        return res.status(200).json({ message: 'All Domos leveled up!' });
-    } catch (err) {
-        console.log(err);
-        return res.status(500).json({ error: 'Error leveling up domos!' });
-    }
-
-
-
-
-
-
-  if (!username || !pass || !pass2) {
+  if (!oldPass || !newPass) {
     return res.status(400).json({ error: 'All fields are required!' });
   }
 
-  if (pass !== pass2) {
-    return res.status(400).json({ error: 'Passwords do not match!' });
-  }
-
-  try {
-    const hash = await Account.generateHash(pass);
-    const newAccount = new Account({ username, password: hash });
-    await newAccount.save();
-    req.session.account = Account.toAPI(newAccount);
-    return res.json({ redirect: '/maker' });
-  } catch (err) {
-    console.log(err);
-    if (err.code === 11000) {
-      return res.status(400).json({ error: 'Username already in use!' });
+  // check if password entered (oldPass) is their current password
+  const authenticate = await Account.authenticate(username, oldPass, (err, account) => {
+    if (err || !account) {
+      return res.status(401).json({ error: 'Wrong password or other error' });
     }
+  });
+
+  console.log("authenticate", authenticate);
+
+  // try to save newPass
+  try {
+    const account = await Account.findById(req.session.account._id).exec(); // don't use lean() - we want to send back a full Mongo obj!
+    const hash = await Account.generateHash(newPass); // hash newPass
+    account.password = hash; // add to temp copy
+    await account.save(); // save temp copy in memory to Mongoose as Mongoose object
+
+    // on success
+    return res.json({ redirect: '/profile' });
+  } catch (err) {
+    // on error
+    console.log(err);
     return res.status(500).json({ error: 'An error occurred!' });
   }
+
+  // on success - notes
+  // return res.status(200).json({message: 'test successful', data: {newPass}});
+  // on success we don't need to send a 200, we actually want to redirect!
+  // otherwise, someone could refresh this page and resubmit their "change password" request over and over again...
+  // that's why we say:
+  // return res.json({ redirect: '/profile' });
 };
 
 

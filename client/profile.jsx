@@ -4,48 +4,62 @@ const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
 
 
+const handleLogout = async () => {
+//   await fetch('/logout', { method: 'POST' });
+//   window.location.href = '/login';
+  window.location.href = '/logout';
+};
+
+
 const handlePasswordChange = (e, onPasswordChanged) => {
     e.preventDefault();
     helper.hideError();
     
-    // type old password --> check using mongo
+    // type old password --> check using Account.authenticate()
     // just type new password --> instantly updated
     
-    //const username = e.target.querySelector('#user').value;
-    //const oldPass = e.target.querySelector('#oldPass').value;
+    // const username = e.target.querySelector('#user').value;
+    const oldPass = e.target.querySelector('#oldPass').value;
     const newPass = e.target.querySelector('#newPass').value;
 
+
     // if nothing was entered
-    if (!newPass) {
-        helper.handleError('Please enter a new password!');
+    if (!newPass || !oldPass) {
+        helper.handleError('All fields are required.');
         return false;
     }
 
     // if password isn't new
-    // if (newPass === oldPass) {
-    //     helper.handleError('Please enter a new password. That is your old password.');
-    //     return false;
-    // }
+    if (newPass === oldPass) {
+        helper.handleError('Please enter two different passwords.');
+        return false;
+    }
 
     // this send post should send off to helper.js which will send our stuff to Account.changePassword() which will handle the mongo magic
     helper.sendPost(e.target.action, { newPass }, onPasswordChanged);
-    // have props.triggerReload down here?
-    return false;
+
+    // display confirmation: need to do through Account controller? (can/should that access helper?)
+    console.log('Your password has been updated to\n', {newPass});
+    // console.log ? helper.handleError
+    return false; // do I specifically NOT want this? (want to reload?)
 };
 
-const ChangePasswordForm = () => {
+const ChangePasswordForm = (props) => {
     return(
         <form
             id="changePasswordForm"
             name="changePasswordForm"
             onSubmit={(e) => handlePasswordChange(e, props.triggerReload)}
-            // onSubmit={handlePasswordChange(e)}
-            // onSubmit={handlePasswordChange}
             action="/changePassword"
             method="POST"
             className="passwordForm"
+            style={{placeSelf: "center"}}
         >
-            <label htmlFor="username">Change Password: </label>
+            <p>Change Password</p>
+            <label htmlFor="oldPass">Old password: </label>
+            <input id="oldPass" type="text" name="oldPass" placeholder="your old password" />
+            <br />
+            <label htmlFor="oldPass">New password: </label>
             <input id="newPass" type="text" name="newPass" placeholder="your new password" />
             <input className="formSubmit" type="submit" value="Change Password" />
         </form>
@@ -81,7 +95,7 @@ const ProfileData = (props) => {
             <div id="left" style={{placeSelf: "center end"}}>
                 <img src={profileData.img} alt={`${profileData.username}'s avatar`} />
             </div>
-            <div id="right">
+            <div id="right" style={{placeSelf: "center left"}}>
                 {/* {profileData.displayName}<br/> */}
                 @{profileData.username}
             </div>
@@ -96,12 +110,18 @@ const PageContent = () => {
         <div>
             <div id='profileHeader'>
                 <ProfileData reloadData={reloadData} />
-                {/* <ProfileData /> */}
             </div>
             <div id='changePasswordFormHolder'>
                 <ChangePasswordForm triggerReload={() => setReloadData(!reloadData)} />
             </div>
-            <a className='button' href="/logout">Log out</a>
+            <a className='button' href="/logout" style={{placeSelf: "center"}}>Log out</a>
+            {/* <button
+                type="button"
+                className="button"
+                onClick={handleLogout}
+                style={{placeSelf: "center"}}
+            >Log out
+            </button> */}
         </div>
     );
 };
