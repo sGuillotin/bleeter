@@ -66,16 +66,14 @@ const ProfileData = (props) => {
             const response = await fetch('/getProfile');
             const data = await response.json();
             // make sure we have the data before we bring it in!
-            if(data.profileData){
-                setData(data.profileData);
+            console.log("data", data);
+            if(data){
+                setData(data);
             }
         };
         loadDataFromServer();
     }, [props.reloadData]);
     
-
-    // const profileData = req.session.account;
-
     // display data - format here
     return (
         <div id="data"

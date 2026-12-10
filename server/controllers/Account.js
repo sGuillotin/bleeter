@@ -12,10 +12,10 @@ const profilePage = (req, res) => {
 const getProfile = async (req, res) => {
     try {
         const account = await Account.findById(req.session.account._id).lean().exec();
-        console.log("account found:\n", account);
+        console.log("account found:\n", req.session.account);
         req.session.account = Account.toAPI(account);
-        return res.json({redirect: '/profile'}); // although we're using a url route to do something, stay on the profile page
-        // return res.status(200).json(account);
+        // return res.json({redirect: '/profile'}); // although we're using a url route to do something, stay on the profile page
+        return res.status(200).json(req.session.account); // send the safe version
     } catch (err) {
         console.log(err);
         return res.status(500).json({ error: 'Error retrieving account information. Please contact support.' });
