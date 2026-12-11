@@ -36,6 +36,8 @@ const handlePasswordChange = (e, onPasswordChanged) => {
     // this send post should send off to helper.js which will send our stuff to Account.changePassword() which will handle the mongo magic
     // helper.sendPost(e.target.action, { newPass, oldPass }, onPasswordChanged);
     helper.sendPost(e.target.action, { newPass, oldPass }, (postResult) => {
+        // use onPwdChanged as the callback fxn, with a caveat:
+        // if helper was successful, clear the form's inputs
         if(!postResult.error){
             e.target.reset();
         }
@@ -49,6 +51,11 @@ const handlePasswordChange = (e, onPasswordChanged) => {
     // console.log('Your password has been updated to\n', {newPass}); // needs to await
     // console.log / helper.handleError
     return false; // don't I want to return props.reload=true?  yes but this is fine. onPassChanged is what calls props.reload=true
+};
+
+const handleTogglePremium = (onPremiumToggled) => {
+    helper.sendPost('/togglePremium', {}, onPremiumToggled);
+        return false;
 };
 
 const ChangePasswordForm = (props) => {
@@ -73,20 +80,21 @@ const ChangePasswordForm = (props) => {
     );
 };
 
-const TogglePremiumForm = (props) => {
+const TogglePremiumButton = (props) => {
     return(
-        <form
-            id='togglePremiumForm'
-            name='togglePremiumForm'
-            action="/togglePremium"
-            method="POST"
-        >
-            <button className='button' type='submit'></button>
-            {/* go Basic! // go Premium!  -- ternary operator here? */}
-            {/*     helper.sendPost(e.target.action, { newPass, oldPass }, onPasswordChanged); */}
-        </form>
+        <button
+            type="button"
+            className="button"
+            // onClick={(e) => handleTogglePremium(e, props.triggerReload)}
+            onClick={() => handleTogglePremium(props.triggerReload)}
+            style={{placeSelf: "center", color: "black"}}
+            >Toggle Premium!
+        </button>
+        //     {/* go Basic! // go Premium!  */}
+        //  {/*  -- ternary operator here? yes but need to move getProfile data "up one level" */}
+        //     {/*     helper.sendPost(e.target.action, { newPass, oldPass }, onPasswordChanged); */}
     );
-}
+};
 
 // const ProfileData = () => {
 const ProfileData = (props) => {
@@ -136,8 +144,8 @@ const PageContent = () => {
             <div id='changePasswordFormHolder'>
                 <ChangePasswordForm triggerReload={() => setReloadData(!reloadData)} />
             </div>
-            <div id='togglePremiumFormHolder'>
-                <TogglePremiumForm />
+            <div id='togglePremiumButtonHolder'>
+                <TogglePremiumButton triggerReload={() => setReloadData(!reloadData)} />
             </div>
             <a className='button' href="/logout" style={{placeSelf: "center"}}>Log out</a>
             {/* <button
