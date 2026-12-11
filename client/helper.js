@@ -7,6 +7,9 @@ const handleError = (message) => {
   document.getElementById('domoMessage').classList.remove('hidden');
 };
 
+// TODO create sister function "handleMessage"
+//    - allows to style with green text
+
 /* Sends post requests to the server using fetch. Will look for various
    entries in the response JSON object, and will handle them appropriately.
 */
@@ -28,6 +31,10 @@ const sendPost = async (url, data, handler) => {
 
   if(result.error) {
     handleError(result.error);
+  }
+
+  if(result.message){
+    handleError(result.message);
   }
 
   if(handler){

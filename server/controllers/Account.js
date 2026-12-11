@@ -109,7 +109,10 @@ const changePassword = async (req, res) => {
       await account.save(); // save temp copy in memory to Mongoose as Mongoose object
   
       // on success
-      return res.json({ redirect: '/profile' });
+      return res.json({ message: `Your password has been updated to ${newPass}` });
+      // we don't need to redirect on success - Mongoose has already saved everything we need, 
+      // and we don't need to display any of it (unlike the logic of adding a post and
+      // then refreshing the list of current posts)
     } catch (errFromCatchBlock) {
       // on error
       console.log(errFromCatchBlock);
