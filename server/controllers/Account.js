@@ -91,30 +91,37 @@ const changePassword = async (req, res) => {
   }
 
   // check if password entered (oldPass) is their current password
-  const authenticate = await Account.authenticate(username, oldPass, (err, account) => {
-    if (err || !account) {
-      return res.status(401).json({ error: 'Wrong password or other error' });
+  // const authenticate = await Account.authenticate(username, oldPass, (err, account) => {
+    // third param here is an anonymous callback fxn
+  return Account.authenticate(username, oldPass, async (err, account) => {
+    if (err || !account){
+      if(!err){
+        return res.status(401).json({ error: "Wrong password or account not found"});
+      }
+      return res.status(500).json({ error: "Something went wrong"});
+    }
+
+    // if nothing wrong, continue
+    // try to save newPass
+    try {      
+      const hash = await Account.generateHash(newPass); // hash newPass
+      account.password = hash; // add to temp copy
+      await account.save(); // save temp copy in memory to Mongoose as Mongoose object
+  
+      // on success
+      return res.json({ redirect: '/profile' });
+    } catch (errFromCatchBlock) {
+      // on error
+      console.log(errFromCatchBlock);
+      return res.status(500).json({ error: 'An error occurred!' });
     }
   });
 
-  console.log("authenticate", authenticate);
+  // findById - note
+  // Account.authenticate returns our profile Mongoose obj already
+  // const account = await Account.findById(req.session.account._id).exec(); // don't use lean() - we want to send back a full Mongo obj!
 
-  // try to save newPass
-  try {
-    const account = await Account.findById(req.session.account._id).exec(); // don't use lean() - we want to send back a full Mongo obj!
-    const hash = await Account.generateHash(newPass); // hash newPass
-    account.password = hash; // add to temp copy
-    await account.save(); // save temp copy in memory to Mongoose as Mongoose object
-
-    // on success
-    return res.json({ redirect: '/profile' });
-  } catch (err) {
-    // on error
-    console.log(err);
-    return res.status(500).json({ error: 'An error occurred!' });
-  }
-
-  // on success - notes
+  // what to do on success - notes
   // return res.status(200).json({message: 'test successful', data: {newPass}});
   // on success we don't need to send a 200, we actually want to redirect!
   // otherwise, someone could refresh this page and resubmit their "change password" request over and over again...

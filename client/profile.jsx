@@ -4,11 +4,11 @@ const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
 
 
-const handleLogout = async () => {
-//   await fetch('/logout', { method: 'POST' });
-//   window.location.href = '/login';
-  window.location.href = '/logout';
-};
+// const handleLogout = async () => {
+// //   await fetch('/logout', { method: 'POST' });
+// //   window.location.href = '/login';
+//   window.location.href = '/logout';
+// };
 
 
 const handlePasswordChange = (e, onPasswordChanged) => {
@@ -17,8 +17,6 @@ const handlePasswordChange = (e, onPasswordChanged) => {
     
     // type old password --> check using Account.authenticate()
     // just type new password --> instantly updated
-    
-    // const username = e.target.querySelector('#user').value;
     const oldPass = e.target.querySelector('#oldPass').value;
     const newPass = e.target.querySelector('#newPass').value;
 
@@ -36,12 +34,15 @@ const handlePasswordChange = (e, onPasswordChanged) => {
     }
 
     // this send post should send off to helper.js which will send our stuff to Account.changePassword() which will handle the mongo magic
-    helper.sendPost(e.target.action, { newPass }, onPasswordChanged);
+    helper.sendPost(e.target.action, { newPass, oldPass }, onPasswordChanged);
 
     // display confirmation: need to do through Account controller? (can/should that access helper?)
-    console.log('Your password has been updated to\n', {newPass});
-    // console.log ? helper.handleError
-    return false; // do I specifically NOT want this? (want to reload?)
+    //     - no.
+    //     - Account controller is on Node server, helper.js is on user's browser
+    //     - they can only communicate via JSON
+    // console.log('Your password has been updated to\n', {newPass}); // needs to await
+    // console.log / helper.handleError
+    return false; // don't I want to return props.reload=true?  yes but this is fine. onPassChanged is what calls props.reload=true
 };
 
 const ChangePasswordForm = (props) => {
@@ -57,10 +58,10 @@ const ChangePasswordForm = (props) => {
         >
             <p>Change Password</p>
             <label htmlFor="oldPass">Old password: </label>
-            <input id="oldPass" type="text" name="oldPass" placeholder="your old password" />
+            <input id="oldPass" type="password" name="oldPass" placeholder="your old password" />
             <br />
-            <label htmlFor="oldPass">New password: </label>
-            <input id="newPass" type="text" name="newPass" placeholder="your new password" />
+            <label htmlFor="newPass">New password: </label>
+            <input id="newPass" type="password" name="newPass" placeholder="your new password" />
             <input className="formSubmit" type="submit" value="Change Password" />
         </form>
     );
