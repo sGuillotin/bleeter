@@ -4,11 +4,11 @@ const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
 
 
-// const handleLogout = async () => {
-// //   await fetch('/logout', { method: 'POST' });
-// //   window.location.href = '/login';
-//   window.location.href = '/logout';
-// };
+const handleLogout = async () => {
+   await fetch('/logout', { method: 'POST' });
+//   window.location.href = '/login';
+//  window.location.href = '/logout';
+};
 
 
 const handlePasswordChange = (e, onPasswordChanged) => {
@@ -34,7 +34,13 @@ const handlePasswordChange = (e, onPasswordChanged) => {
     }
 
     // this send post should send off to helper.js which will send our stuff to Account.changePassword() which will handle the mongo magic
-    helper.sendPost(e.target.action, { newPass, oldPass }, onPasswordChanged);
+    // helper.sendPost(e.target.action, { newPass, oldPass }, onPasswordChanged);
+    helper.sendPost(e.target.action, { newPass, oldPass }, (postResult) => {
+        if(!postResult.error){
+            e.target.reset();
+        }
+        onPasswordChanged();
+    });
 
     // display confirmation: need to do through Account controller? (can/should that access helper?)
     //     - no.
@@ -62,10 +68,25 @@ const ChangePasswordForm = (props) => {
             <br />
             <label htmlFor="newPass">New password: </label>
             <input id="newPass" type="password" name="newPass" placeholder="your new password" />
-            <input className="formSubmit" type="submit" value="Change Password" />
+            <input className="formSubmit" type="submit" value="Change" />
         </form>
     );
 };
+
+const TogglePremiumForm = (props) => {
+    return(
+        <form
+            id='togglePremiumForm'
+            name='togglePremiumForm'
+            action="/togglePremium"
+            method="POST"
+        >
+            <button className='button' type='submit'></button>
+            {/* go Basic! // go Premium!  -- ternary operator here? */}
+            {/*     helper.sendPost(e.target.action, { newPass, oldPass }, onPasswordChanged); */}
+        </form>
+    );
+}
 
 // const ProfileData = () => {
 const ProfileData = (props) => {
@@ -114,6 +135,9 @@ const PageContent = () => {
             </div>
             <div id='changePasswordFormHolder'>
                 <ChangePasswordForm triggerReload={() => setReloadData(!reloadData)} />
+            </div>
+            <div id='togglePremiumFormHolder'>
+                <TogglePremiumForm />
             </div>
             <a className='button' href="/logout" style={{placeSelf: "center"}}>Log out</a>
             {/* <button
