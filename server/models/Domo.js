@@ -24,7 +24,6 @@ const DomoSchema = new mongoose.Schema({
 DomoSchema.statics.toAPI = (doc) => ({
     content: doc.content,
     // age: doc.age,
-    // level: doc.level
 });
 
 const DomoModel = mongoose.model('Domo', DomoSchema);

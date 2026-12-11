@@ -266,7 +266,7 @@ h3.domoName {
     font-size: 1.5em;
 }
 
-h3.domoAge, h3.domoLevel {
+h3.domoAge {
     float:right;
     text-align: left;
     width: 100px;

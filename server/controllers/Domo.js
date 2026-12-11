@@ -40,17 +40,6 @@ const getDomos = async (req, res) => {
     }
 };
 
-// const levelUpDomos = async (req, res) => {
-//     try {
-//         const query = { authorId: req.session.account._id };
-//         await Domo.updateMany(query, { $inc: { level: 1 } }).exec();
-//         return res.status(200).json({ message: 'All Domos leveled up!' });
-//     } catch (err) {
-//         console.log(err);
-//         return res.status(500).json({ error: 'Error leveling up domos!' });
-//     }
-// };
-
 module.exports = {
     makerPage,
     makeDomo,

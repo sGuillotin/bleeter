@@ -8,8 +8,6 @@ const handleDomo = (e, onDomoAdded) => {
     helper.hideError();
 
     const content = e.target.querySelector('#postContent').value;
-    // const age = e.target.querySelector('#domoAge').value;
-    // const level = e.target.querySelector('#domoLevel').value;
 
     if (!content) {
         helper.handleError('empty bleet!');
@@ -19,11 +17,6 @@ const handleDomo = (e, onDomoAdded) => {
     helper.sendPost(e.target.action, { content }, onDomoAdded);
     return false;
 };
-
-// const handleLevelUp = (onLevelUp) => {
-//     helper.hideError();
-//     helper.sendPost('/levelup', {}, onLevelUp);
-// };
 
 const DomoForm = (props) => {
     return (
@@ -37,13 +30,6 @@ const DomoForm = (props) => {
         >
             <input id="postContent" type="text" name="name" placeholder="your bleet here" />
             <input className="makeDomoSubmit" type="submit" value="Bleet" />
-            {/* <button
-                type="button"
-                className="levelUpButton"
-                onClick={() => handleLevelUp(props.triggerReload)}
-            >
-                Level Up All Domos
-            </button> */}
         </form>
     );
 };
