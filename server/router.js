@@ -12,8 +12,8 @@ const router = (app) => {
     
     app.get('/logout', mid.requiresLogin, controllers.Account.logout);
     
-    app.get('/maker', mid.requiresLogin, controllers.Domo.makerPage);
-    app.post('/maker', mid.requiresLogin, controllers.Domo.makeDomo);
+    app.get('/feed', mid.requiresLogin, controllers.Domo.mainFeedPage);
+    app.post('/feed', mid.requiresLogin, controllers.Domo.makePost);
     
     app.get('/profile', mid.requiresSecure, mid.requiresLogin, controllers.Account.profilePage);
     //      profile now requires secure for changePassword to be secure

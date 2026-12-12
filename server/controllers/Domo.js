@@ -1,11 +1,11 @@
 const models = require('../models');
 const Domo = models.Domo;
 
-const makerPage = async (req, res) => {
+const mainFeedPage = async (req, res) => {
     return res.render('app');
 };
 
-const makeDomo = async (req, res) => {
+const makePost = async (req, res) => {
     if (!req.body.content) {
         return res.status(400).json({ error: 'text is required, apparently.' });
     }
@@ -41,7 +41,7 @@ const getDomos = async (req, res) => {
 };
 
 module.exports = {
-    makerPage,
-    makeDomo,
+    mainFeedPage,
+    makePost,
     getDomos,
 };

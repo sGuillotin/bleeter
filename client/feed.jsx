@@ -24,7 +24,7 @@ const DomoForm = (props) => {
             id="domoForm"
             onSubmit={(e) => handleDomo(e, props.triggerReload)}
             name="domoForm"
-            action="/maker"
+            action="/feed"
             method="POST"
             className="domoForm"
         >
