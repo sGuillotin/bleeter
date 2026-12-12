@@ -13,6 +13,7 @@ const makePost = async (req, res) => {
     const domoData = {
         content: req.body.content,
         authorId: req.session.account._id,
+        // TODO store author username+pfp here so we can easily display them
     };
 
     try {
@@ -33,7 +34,7 @@ const getDomos = async (req, res) => {
     try {
         const query = { authorId: req.session.account._id };
         const docs = await Domo.find(query).select('content').lean().exec();
-        return res.json({ domos: docs });
+        return res.json({ domos: docs, account: req.session.account });
     } catch (err) {
         console.log(err);
         return res.status(500).json({ error: 'Error retrieving bleets!' });

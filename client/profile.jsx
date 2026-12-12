@@ -90,9 +90,8 @@ const TogglePremiumButton = (props) => {
             style={{placeSelf: "center", color: "black"}}
             >Toggle Premium!
         </button>
-        //     {/* go Basic! // go Premium!  */}
-        //  {/*  -- ternary operator here? yes but need to move getProfile data "up one level" */}
-        //     {/*     helper.sendPost(e.target.action, { newPass, oldPass }, onPasswordChanged); */}
+        //  {/* go Basic! // go Premium!  */}
+        //  {/*  -- ternary operator here? yes but would need to move getProfile data "up one level" */}
     );
 };
 

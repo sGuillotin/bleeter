@@ -44,7 +44,7 @@ redisClient.connect().then(() => {
         store: new RedisStore({
             client: redisClient,
         }),
-        secret: 'Have you any wool?',
+        secret: 'Have you any wool?', // this is just a phrase used to encode our session IDs
         resave: false,
         saveUninitialized: false,
     }));

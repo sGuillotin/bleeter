@@ -34,17 +34,24 @@ const DomoForm = (props) => {
     );
 };
 
-const DomoList = (props) => {
-    const [domos, setDomos] = useState(props.domos);
+const DomoList = ({domos}) => {
+    // all our parameters used to be bundled as a "props" object
+    // allowing us to access props.xyz
+    // now since we only expect one we can destructure it in our parameter list using {domos}
+    
+    /*
+    const [domos, setDomos] = useState([props.domos]);
 
     useEffect(() => {
         const loadDomosFromServer = async () => {
             const response = await fetch('/getDomos');
             const data = await response.json();
             setDomos(data.domos);
+            // data.domos = domos from current session account
         };
         loadDomosFromServer();
     }, [props.reloadDomos]);
+    */
 
     if (domos.length === 0) {
         return (
@@ -56,11 +63,10 @@ const DomoList = (props) => {
 
     const domoNodes = domos.map((domo) => {
         return (
-            // TODO WATCH FOR ERROR - might be domo._id / domo.id
             // TODO set to author's pfp, etc
-            // use req.session.account!
+            //      - need to also display author by authorId, not just session account
             <div key={domo._id} className="domo">
-                <img src="/assets/img/domoface.jpeg" alt="domo face" className="domoFace" />
+                <img src={"/assets/img/sheep-icon.jpeg"} alt="domo face" className="domoFace" />
                 <h3 className="postContent">{domo.content}</h3>
             </div>
         );
@@ -73,8 +79,44 @@ const DomoList = (props) => {
     );
 };
 
+const AdSlot = ({isPremium}) => {
+    // stretch - source from random list of ads - potential data model
+    // for now - hardcode prototype
+    // same format as a post - take same CSS grid layout
+
+    if(isPremium){
+        return (
+            <div>Thank you for being a Premium member!</div>
+        );
+    } else {
+        return (
+            <div>Ad here</div>
+        );
+    }
+    // could also use a ternary operator here but it would make this harder to read for myself
+};
+
+
 const App = () => {
     const [reloadDomos, setReloadDomos] = useState(false);
+
+    // useEffect here so AdSlot can access profile data
+    const [domoList, setDomos] = useState([]);
+    const [isPremium, setIsPremium] = useState(true);   //useState(default shape/values)
+    //      set to true while loading so ads don't flicker
+
+    useEffect(() => {
+        const loadDomosFromServer = async () => {
+            const response = await fetch('/getDomos');
+            const data = await response.json();
+            setDomos(data.domos);
+            setIsPremium(data.account.isPremium);
+            // data.domos = domos from current account
+            // data.account = req.session.account
+        };
+        loadDomosFromServer();
+    }, [reloadDomos]);
+
 
     return (
         <div>
@@ -82,7 +124,11 @@ const App = () => {
                 <DomoForm triggerReload={() => setReloadDomos(!reloadDomos)} />
             </div>
             <div id="domos">
-                <DomoList domos={[]} reloadDomos={reloadDomos} />
+                {/* <DomoList domos={[]} reloadDomos={reloadDomos} /> */}
+                <DomoList domos={domoList} />
+            </div>
+            <div id="adSlot">
+                <AdSlot isPremium={isPremium} />
             </div>
         </div>
     );
