@@ -50,7 +50,10 @@ const AccountSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
-  // isPremium
+  isPremium: {
+    type: Boolean,
+    default: false
+  },
   createdDate: {
     type: Date,
     default: Date.now,
@@ -62,6 +65,7 @@ AccountSchema.statics.toAPI = (doc) => ({
   img: doc.img,
   // displayName: doc.displayName,
   username: doc.username,
+  isPremium: doc.isPremium,
   _id: doc._id,
 });
 

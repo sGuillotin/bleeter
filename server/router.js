@@ -16,9 +16,11 @@ const router = (app) => {
     app.post('/maker', mid.requiresLogin, controllers.Domo.makeDomo);
     
     app.get('/profile', mid.requiresSecure, mid.requiresLogin, controllers.Account.profilePage);
-    // profile now requires secure for changePassword to be secure
+    //      profile now requires secure for changePassword to be secure
     app.post('/changePassword', mid.requiresSecure, mid.requiresLogin, controllers.Account.changePassword);
-    
+    app.post('/togglePremium', mid.requiresSecure, mid.requiresLogin, controllers.Account.togglePremium);
+    //      this now also requires secure bc of changePassword
+
     app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
 };
 

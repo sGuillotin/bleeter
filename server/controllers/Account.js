@@ -44,7 +44,7 @@ const login = (req, res) => {
 
     req.session.account = Account.toAPI(account);
 
-    return res.json({ redirect: '/maker' });
+    return res.status(200).json({ redirect: '/maker' });
   });
 };
 
@@ -109,14 +109,14 @@ const changePassword = async (req, res) => {
       await account.save(); // save temp copy in memory to Mongoose as Mongoose object
   
       // on success
-      return res.json({ message: `Your password has been updated to ${newPass}` });
+      return res.status(200).json({ message: `Your password has been updated to ${newPass}` }); //TODO remove before submitting
       // we don't need to redirect on success - Mongoose has already saved everything we need, 
       // and we don't need to display any of it (unlike the logic of adding a post and
       // then refreshing the list of current posts)
-    } catch (errFromCatchBlock) {
+    } catch (errFromTryBlock) {
       // on error
-      console.log(errFromCatchBlock);
-      return res.status(500).json({ error: 'An error occurred!' });
+      console.log(errFromTryBlock);
+      return res.status(500).json({ error: 'A server error occurred!' });
     }
   });
 
@@ -133,6 +133,24 @@ const changePassword = async (req, res) => {
 };
 
 
+const togglePremium = async (req, res) => {
+  try {
+    const account = await Account.findById(req.session.account._id).exec();
+    // console.log("account found:\n", req.session.account);
+    account.isPremium = !account.isPremium; // alter the copy in memory
+    await account.save(); // save that to the DB
+    // on success
+    return res.status(200).json({ message: `Your account is now ${account.isPremium ? "Premium" : "Basic"}.` });
+    // redirect on success forces whole page reload - look into this vs props.reload, if
+    // you want to add a premium tag to the screen / display premium status on profile page
+  } catch (errFromTryBlock) {
+    // on error
+    console.log(errFromTryBlock);
+    return res.status(500).json({ error: 'A server error occurred.' });
+  }
+};
+
+
 
 module.exports = {
   loginPage,
@@ -141,5 +159,6 @@ module.exports = {
   login,
   logout,
   signup,
-  changePassword
+  changePassword,
+  togglePremium
 };
