@@ -15,15 +15,14 @@ const DomoSchema = new mongoose.Schema({
         required: true,
         ref: 'Account',
     },
-    // isAd
     // isPrivate
+    // isAd
     // createdDate - "X ago" feature
 });
 
 // what we need to send to client
 DomoSchema.statics.toAPI = (doc) => ({
     content: doc.content,
-    // age: doc.age,
 });
 
 const DomoModel = mongoose.model('Domo', DomoSchema);

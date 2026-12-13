@@ -13,7 +13,9 @@ const makePost = async (req, res) => {
     const domoData = {
         content: req.body.content,
         authorId: req.session.account._id,
-        // TODO store author username+pfp here so we can easily display them
+        // store author username+pfp here so we can easily display them later in the feed
+        // OR
+        // use .populate later on authorId
     };
 
     try {
@@ -32,8 +34,15 @@ const makePost = async (req, res) => {
 
 const getDomos = async (req, res) => {
     try {
-        const query = { authorId: req.session.account._id };
-        const docs = await Domo.find(query).select('content').lean().exec();
+        const query = {}; //finds all posts
+        // const query = { authorId: req.session.account._id }; // finds all Posts by the current user
+        // .select('fieldA fieldB')
+        // .populate('refField', 'publicFieldA publicFieldB')
+        const docs = await Domo.find(query)
+            .select('content authorId')
+            .populate('authorId', 'img username')
+            .sort({ _id: -1 })
+            .lean().exec();
         return res.json({ domos: docs, account: req.session.account });
     } catch (err) {
         console.log(err);

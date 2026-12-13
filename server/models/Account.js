@@ -37,7 +37,9 @@ const AccountSchema = new mongoose.Schema({
   // displayName: {
   //   type: String,
   //   required: true,
-  //   trim: true,
+    // trim: true,
+    // minLength: 1,
+    // maxLength: 30
   // },
   username: {
     type: String,

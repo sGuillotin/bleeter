@@ -38,7 +38,7 @@ const DomoList = ({domos}) => {
     // all our parameters used to be bundled as a "props" object
     // allowing us to access props.xyz
     // now since we only expect one we can destructure it in our parameter list using {domos}
-    
+
     /*
     const [domos, setDomos] = useState([props.domos]);
 
@@ -62,14 +62,31 @@ const DomoList = ({domos}) => {
     }
 
     const domoNodes = domos.map((domo) => {
+        // post
+        //  ._id
+        //  .content
+        //  .authorId
+        //      ._id
+        //      .img
+        //      .username
         return (
-            // TODO set to author's pfp, etc
-            //      - need to also display author by authorId, not just session account
+            //display author's pfp, format bleet here
             <div key={domo._id} className="domo">
-                <img src={"/assets/img/sheep-icon.jpeg"} alt="domo face" className="domoFace" />
+                <img src={domo.authorId.img} title={`${domo.authorId.username}'s Profile Picture`} 
+                    alt={`${domo.authorId.username}'s Profile Picture`}
+                    className="domoFace"
+                    onError={(e) => {e.currentTarget.onerror = null;
+                    e.currentTarget.src = '/assets/img/sheep-icon.jpeg';}}/>
+                {/* <h3>{ Author DisplayName and @username }</h3> */}
+                <h3>Display Name</h3>
+                <h3>@{domo.authorId.username}</h3>
                 <h3 className="postContent">{domo.content}</h3>
             </div>
         );
+        // note on accessibility: removed alt text as the tooltip (title)
+        // will be read by screenreaders. this allows more users to enjoy the flavor text.
+        // we also do not know what the users img will be,
+        // and have not coded that for screenreaders to be able to describe
     });
 
     return (
@@ -118,17 +135,18 @@ const App = () => {
     }, [reloadDomos]);
 
 
+
     return (
         <div>
             <div id="makeDomo">
                 <DomoForm triggerReload={() => setReloadDomos(!reloadDomos)} />
             </div>
+            <div id="adSlot">
+                <AdSlot isPremium={isPremium} />
+            </div>
             <div id="domos">
                 {/* <DomoList domos={[]} reloadDomos={reloadDomos} /> */}
                 <DomoList domos={domoList} />
-            </div>
-            <div id="adSlot">
-                <AdSlot isPremium={isPremium} />
             </div>
         </div>
     );
