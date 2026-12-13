@@ -7,22 +7,27 @@ const mainFeedPage = async (req, res) => {
 
 const makePost = async (req, res) => {
     if (!req.body.content) {
-        return res.status(400).json({ error: 'text is required, apparently.' });
+        return res.status(400).json({ error: 'Text is required, apparently.' });
+    }
+    // if the content exists, do some stronger checking
+    // prevent objects, arrays, and " " (whitespace)
+    // "if it's not a string, OR if the string doesn't exist after trimming it"
+    else if (typeof req.body.content !== 'string' || !req.body.content.trim()){
+        return res.status(400).json({ error: 'Psosting error.' });
     }
 
     const postData = {
-        content: req.body.content,
         authorId: req.session.account._id,
-        // store author username+pfp here so we can easily display them later in the feed
-        // OR
-        // use .populate later on authorId
+        content: req.body.content,
+        isPrivate: req.body.isPrivate === true // "locks" to true/false
+        // save authorId to use .populate later (to fetch pfp, etc)
     };
 
     try {
         const newPost = new Post(postData);
         await newPost.save();
-        console.log({ content: newPost.content, authorId: newPost.authorId });
-        return res.status(201).json({ content: newPost.content, authorId: newPost.authorId });
+        console.log({ authorId: newPost.authorId, content: newPost.content, isPrivate: newPost.isPrivate });
+        return res.status(201).json({ isPrivate: newPost.isPrivate, content: newPost.content, authorId: newPost.authorId });
     } catch (err) {
         console.log(err);
         if (err.code === 11000) {
@@ -32,20 +37,25 @@ const makePost = async (req, res) => {
     }
 };
 
-// const togglePrivate - toggle premium as reference?
-
 const getPosts = async (req, res) => {
     //use req.query.private === 'true' ? A : B or sm
     try {
-        const query = {}; //finds all posts
-        // const query = { authorId: req.session.account._id }; // finds all Posts by the current user
+        // /getPosts?isPrivate=true --> req.query.isPrivate === 'true'
+        // ternary op below: if private filter by A, else filter by Bs
+        const query = req.query.isPrivate === 'true' ? { isPrivate: true, authorId: req.session.account._id } : { isPrivate: false };
+        console.log("given query", query);
+        // {} finds all posts
+        // { authorId: req.session.account._id } all posts by the current user
+        // find posts where { property: desiredValue }
+
         // .select('fieldA fieldB')
         // .populate('refField', 'publicFieldA publicFieldB')
         const docs = await Post.find(query)
-            .select('content authorId')
+            .select('content authorId isPrivate')
             .populate('authorId', 'img username')
             .sort({ _id: -1 })
             .lean().exec();
+        console.log("found docs", docs);
         return res.json({ posts: docs, account: req.session.account });
     } catch (err) {
         console.log(err);

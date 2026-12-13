@@ -8,31 +8,16 @@ const handlePost = (e, onPostAdded) => {
     helper.hideError();
 
     const content = e.target.querySelector('#postContent').value;
+    const isPrivate = e.target.querySelector('#privateBox').checked;
 
     if (!content) {
         helper.handleError('empty bleet!');
         return false;
     }
 
-    helper.sendPost(e.target.action, { content }, onPostAdded);
+    helper.sendPost(e.target.action, { content, isPrivate }, onPostAdded);
+    // content.value = ''; // clear box after submitting? - breaks here
     return false;
-};
-
-
-const PrivateCheckbox = () => {
-  const [isPrivate, setIsPrivate] = useState(true);
-
-  return (
-    <>
-      <input
-        type="checkbox"
-        id="privateBox"
-        checked={isPrivate}
-        onChange={(e) => setIsPrivate(e.target.checked)}
-      />
-      <label htmlFor="privateBox">Private</label>
-    </>
-  );
 };
 
 
@@ -47,7 +32,9 @@ const PostForm = (props) => {
             className="postForm"
         >
             <input id="postContent" type="text" name="name" placeholder="your bleet here" />
-            <PrivateCheckbox />
+            <input type="checkbox" id="privateBox" />
+            {/* <input type="checkbox" id="privateBox" defaultChecked={true} /> */}
+            <label htmlFor="privateBox">Private</label>
             <input className="makePostSubmit" type="submit" value="Bleet" />
         </form>
     );
@@ -126,6 +113,7 @@ const App = () => {
     useEffect(() => {
         const loadPostsFromServer = async () => {
             const response = await fetch('/getPosts');
+            // const response = await fetch('/getPosts?isPrivate=true');
             const data = await response.json();
             setPosts(data.posts);
             setIsPremium(data.account.isPremium);

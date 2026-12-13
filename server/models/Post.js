@@ -5,16 +5,16 @@ const setContent = (content) => _.escape(content).trim();
 
 // best to always either have required or default, but no need for both
 const PostSchema = new mongoose.Schema({
+    authorId: { // owner --> authorId
+        type: mongoose.Schema.ObjectId,
+        required: true,
+        ref: 'Account',
+    },
     content: { // name --> content
         type: String,
         required: true,
         trim: true,
         set: setContent,
-    },
-    authorId: { // owner --> authorId
-        type: mongoose.Schema.ObjectId,
-        required: true,
-        ref: 'Account',
     },
     isPrivate: {
         type: Boolean,
