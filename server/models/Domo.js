@@ -3,6 +3,7 @@ const _ = require('underscore');
 
 const setContent = (content) => _.escape(content).trim();
 
+// best to always either have required or default, but no need for both
 const DomoSchema = new mongoose.Schema({
     content: { // name --> content
         type: String,
@@ -15,7 +16,10 @@ const DomoSchema = new mongoose.Schema({
         required: true,
         ref: 'Account',
     },
-    // isPrivate
+    isPrivate: {
+        type: Boolean,
+        default: true
+    }
     // isAd
     // createdDate - "X ago" feature
 });

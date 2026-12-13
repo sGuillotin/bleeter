@@ -32,7 +32,10 @@ const makePost = async (req, res) => {
     }
 };
 
+// const togglePrivate - toggle premium as reference?
+
 const getDomos = async (req, res) => {
+    //use req.query.private === 'true' ? A : B or sm
     try {
         const query = {}; //finds all posts
         // const query = { authorId: req.session.account._id }; // finds all Posts by the current user

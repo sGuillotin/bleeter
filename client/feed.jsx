@@ -18,6 +18,24 @@ const handleDomo = (e, onDomoAdded) => {
     return false;
 };
 
+
+const PrivateCheckbox = () => {
+  const [isPrivate, setIsPrivate] = useState(true);
+
+  return (
+    <>
+      <input
+        type="checkbox"
+        id="privateBox"
+        checked={isPrivate}
+        onChange={(e) => setIsPrivate(e.target.checked)}
+      />
+      <label htmlFor="privateBox">Private</label>
+    </>
+  );
+};
+
+
 const DomoForm = (props) => {
     return (
         <form
@@ -29,6 +47,7 @@ const DomoForm = (props) => {
             className="domoForm"
         >
             <input id="postContent" type="text" name="name" placeholder="your bleet here" />
+            <PrivateCheckbox />
             <input className="makeDomoSubmit" type="submit" value="Bleet" />
         </form>
     );
@@ -38,20 +57,6 @@ const DomoList = ({domos}) => {
     // all our parameters used to be bundled as a "props" object
     // allowing us to access props.xyz
     // now since we only expect one we can destructure it in our parameter list using {domos}
-
-    /*
-    const [domos, setDomos] = useState([props.domos]);
-
-    useEffect(() => {
-        const loadDomosFromServer = async () => {
-            const response = await fetch('/getDomos');
-            const data = await response.json();
-            setDomos(data.domos);
-            // data.domos = domos from current session account
-        };
-        loadDomosFromServer();
-    }, [props.reloadDomos]);
-    */
 
     if (domos.length === 0) {
         return (
@@ -83,10 +88,6 @@ const DomoList = ({domos}) => {
                 <h3 className="postContent">{domo.content}</h3>
             </div>
         );
-        // note on accessibility: removed alt text as the tooltip (title)
-        // will be read by screenreaders. this allows more users to enjoy the flavor text.
-        // we also do not know what the users img will be,
-        // and have not coded that for screenreaders to be able to describe
     });
 
     return (

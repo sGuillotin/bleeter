@@ -2,6 +2,7 @@ const controllers = require('./controllers');
 const mid = require('./middleware');
 
 const router = (app) => {
+    // why not just require them all to be secure? it seems like that's best practice
     app.get('/getDomos', mid.requiresLogin, controllers.Domo.getDomos);
     app.get('/getProfile', mid.requiresLogin, controllers.Account.getProfile);
 
