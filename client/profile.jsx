@@ -122,7 +122,8 @@ const ProfileData = (props) => {
         <div id="data"
                 style={{display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr", gap: "15px", margin: "30px 0"}}>
             <div id="left" style={{placeSelf: "center end"}}>
-                <img src={profileData.img} alt={`${profileData.username}'s avatar`} />
+                <img src={profileData.img} alt={`${profileData.username}'s avatar`}
+                style={{ maxWidth: '60px', maxHeight: '60px', width: 'auto', height: 'auto', objectFit: 'contain' }} />
             </div>
             <div id="right" style={{placeSelf: "center left"}}>
                 {/* {profileData.displayName}<br/> */}
