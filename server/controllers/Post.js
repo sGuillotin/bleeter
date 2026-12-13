@@ -5,6 +5,10 @@ const mainFeedPage = async (req, res) => {
     return res.render('app');
 };
 
+const myPostsPage = async (req, res) => {
+    return res.render('my-posts');
+};
+
 const makePost = async (req, res) => {
     if (!req.body.content) {
         return res.status(400).json({ error: 'Text is required, apparently.' });
@@ -13,7 +17,7 @@ const makePost = async (req, res) => {
     // prevent objects, arrays, and " " (whitespace)
     // "if it's not a string, OR if the string doesn't exist after trimming it"
     else if (typeof req.body.content !== 'string' || !req.body.content.trim()){
-        return res.status(400).json({ error: 'Psosting error.' });
+        return res.status(400).json({ error: 'Posting error.' });
     }
 
     const postData = {
@@ -65,6 +69,7 @@ const getPosts = async (req, res) => {
 
 module.exports = {
     mainFeedPage,
+    myPostsPage,
     makePost,
     getPosts,
 };

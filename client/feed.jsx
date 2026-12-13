@@ -16,7 +16,7 @@ const handlePost = (e, onPostAdded) => {
     }
 
     helper.sendPost(e.target.action, { content, isPrivate }, onPostAdded);
-    // content.value = ''; // clear box after submitting? - breaks here
+    // content.parent = ''; // clear box after submitting? - breaks here
     return false;
 };
 
@@ -32,7 +32,7 @@ const PostForm = (props) => {
             className="postForm"
         >
             <input id="postContent" type="text" name="name" placeholder="your bleet here" />
-            <input type="checkbox" id="privateBox" />
+            <input type="checkbox" id="privateBox" defaultChecked={props.isPrivate}/>
             {/* <input type="checkbox" id="privateBox" defaultChecked={true} /> */}
             <label htmlFor="privateBox">Private</label>
             <input className="makePostSubmit" type="submit" value="Bleet" />
@@ -102,7 +102,7 @@ const AdSlot = ({isPremium}) => {
 };
 
 
-const App = () => {
+const App = ({isPrivate}) => {
     const [reloadPosts, setReloadPosts] = useState(false);
 
     // useEffect here so AdSlot can access profile data
@@ -112,12 +112,14 @@ const App = () => {
 
     useEffect(() => {
         const loadPostsFromServer = async () => {
-            const response = await fetch('/getPosts');
-            // const response = await fetch('/getPosts?isPrivate=true');
+            // if isPrivate is true, fetch
+            // '/getPosts' or '/getPosts?isPrivate=true'
+            const endpoint = isPrivate ? '/getPosts?isPrivate=true' : '/getPosts';
+            const response = await fetch(endpoint);
             const data = await response.json();
             setPosts(data.posts);
             setIsPremium(data.account.isPremium);
-            // data.posts = posts from current account
+            // data.posts = all public posts/user's private posts
             // data.account = req.session.account
         };
         loadPostsFromServer();
@@ -128,7 +130,7 @@ const App = () => {
     return (
         <div>
             <div id="makePost">
-                <PostForm triggerReload={() => setReloadPosts(!reloadPosts)} />
+                <PostForm triggerReload={() => setReloadPosts(!reloadPosts)} isPrivate={isPrivate} />
             </div>
             <div id="adSlot">
                 <AdSlot isPremium={isPremium} />
@@ -142,8 +144,11 @@ const App = () => {
 };
 
 const init = () => {
-    const root = createRoot(document.getElementById('app'));
-    root.render(<App />);
+    const app = document.getElementById('app');
+
+    const root = createRoot(app);
+    root.render(<App isPrivate={ app.dataset.isPrivate === 'true' } />);
+    // "is-private" from handlebars comes in as "isPrivate"
 };
 
 window.onload = init;

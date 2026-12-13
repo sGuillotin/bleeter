@@ -14,6 +14,7 @@ const router = (app) => {
     app.get('/logout', mid.requiresLogin, controllers.Account.logout);
     
     app.get('/feed', mid.requiresLogin, controllers.Post.mainFeedPage);
+    app.get('/posts', mid.requiresLogin, controllers.Post.myPostsPage);
     app.post('/feed', mid.requiresLogin, controllers.Post.makePost);
     
     app.get('/profile', mid.requiresSecure, mid.requiresLogin, controllers.Account.profilePage);
