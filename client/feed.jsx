@@ -3,7 +3,7 @@ const React = require('react');
 const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
 
-const handleDomo = (e, onDomoAdded) => {
+const handlePost = (e, onPostAdded) => {
     e.preventDefault();
     helper.hideError();
 
@@ -14,7 +14,7 @@ const handleDomo = (e, onDomoAdded) => {
         return false;
     }
 
-    helper.sendPost(e.target.action, { content }, onDomoAdded);
+    helper.sendPost(e.target.action, { content }, onPostAdded);
     return false;
 };
 
@@ -36,37 +36,37 @@ const PrivateCheckbox = () => {
 };
 
 
-const DomoForm = (props) => {
+const PostForm = (props) => {
     return (
         <form
-            id="domoForm"
-            onSubmit={(e) => handleDomo(e, props.triggerReload)}
-            name="domoForm"
+            id="postForm"
+            onSubmit={(e) => handlePost(e, props.triggerReload)}
+            name="postForm"
             action="/feed"
             method="POST"
-            className="domoForm"
+            className="postForm"
         >
             <input id="postContent" type="text" name="name" placeholder="your bleet here" />
             <PrivateCheckbox />
-            <input className="makeDomoSubmit" type="submit" value="Bleet" />
+            <input className="makePostSubmit" type="submit" value="Bleet" />
         </form>
     );
 };
 
-const DomoList = ({domos}) => {
+const PostList = ({posts}) => {
     // all our parameters used to be bundled as a "props" object
     // allowing us to access props.xyz
-    // now since we only expect one we can destructure it in our parameter list using {domos}
+    // now since we only expect one we can destructure it in our parameter list using {posts}
 
-    if (domos.length === 0) {
+    if (posts.length === 0) {
         return (
-            <div className="domoList">
-                <h3 className="emptyDomo">No Bleets Yet!</h3>
+            <div className="postList">
+                <h3 className="emptyPost">No Bleets Yet!</h3>
             </div>
         );
     }
 
-    const domoNodes = domos.map((domo) => {
+    const postNodes = posts.map((post) => {
         // post
         //  ._id
         //  .content
@@ -76,23 +76,23 @@ const DomoList = ({domos}) => {
         //      .username
         return (
             //display author's pfp, format bleet here
-            <div key={domo._id} className="domo">
-                <img src={domo.authorId.img} title={`${domo.authorId.username}'s Profile Picture`} 
-                    alt={`${domo.authorId.username}'s Profile Picture`}
-                    className="domoFace"
+            <div key={post._id} className="post">
+                <img src={post.authorId.img} title={`${post.authorId.username}'s Profile Picture`} 
+                    alt={`${post.authorId.username}'s Profile Picture`}
+                    className="postFace"
                     onError={(e) => {e.currentTarget.onerror = null;
                     e.currentTarget.src = '/assets/img/sheep-icon.jpeg';}}/>
                 {/* <h3>{ Author DisplayName and @username }</h3> */}
                 <h3>Display Name</h3>
-                <h3>@{domo.authorId.username}</h3>
-                <h3 className="postContent">{domo.content}</h3>
+                <h3>@{post.authorId.username}</h3>
+                <h3 className="postContent">{post.content}</h3>
             </div>
         );
     });
 
     return (
-        <div className="domoList">
-            {domoNodes}
+        <div className="postList">
+            {postNodes}
         </div>
     );
 };
@@ -116,38 +116,38 @@ const AdSlot = ({isPremium}) => {
 
 
 const App = () => {
-    const [reloadDomos, setReloadDomos] = useState(false);
+    const [reloadPosts, setReloadPosts] = useState(false);
 
     // useEffect here so AdSlot can access profile data
-    const [domoList, setDomos] = useState([]);
+    const [postList, setPosts] = useState([]);
     const [isPremium, setIsPremium] = useState(true);   //useState(default shape/values)
     //      set to true while loading so ads don't flicker
 
     useEffect(() => {
-        const loadDomosFromServer = async () => {
-            const response = await fetch('/getDomos');
+        const loadPostsFromServer = async () => {
+            const response = await fetch('/getPosts');
             const data = await response.json();
-            setDomos(data.domos);
+            setPosts(data.posts);
             setIsPremium(data.account.isPremium);
-            // data.domos = domos from current account
+            // data.posts = posts from current account
             // data.account = req.session.account
         };
-        loadDomosFromServer();
-    }, [reloadDomos]);
+        loadPostsFromServer();
+    }, [reloadPosts]);
 
 
 
     return (
         <div>
-            <div id="makeDomo">
-                <DomoForm triggerReload={() => setReloadDomos(!reloadDomos)} />
+            <div id="makePost">
+                <PostForm triggerReload={() => setReloadPosts(!reloadPosts)} />
             </div>
             <div id="adSlot">
                 <AdSlot isPremium={isPremium} />
             </div>
-            <div id="domos">
-                {/* <DomoList domos={[]} reloadDomos={reloadDomos} /> */}
-                <DomoList domos={domoList} />
+            <div id="posts">
+                {/* <PostList posts={[]} reloadPosts={reloadPosts} /> */}
+                <PostList posts={postList} />
             </div>
         </div>
     );

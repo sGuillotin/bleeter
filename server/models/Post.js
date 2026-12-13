@@ -4,7 +4,7 @@ const _ = require('underscore');
 const setContent = (content) => _.escape(content).trim();
 
 // best to always either have required or default, but no need for both
-const DomoSchema = new mongoose.Schema({
+const PostSchema = new mongoose.Schema({
     content: { // name --> content
         type: String,
         required: true,
@@ -25,10 +25,10 @@ const DomoSchema = new mongoose.Schema({
 });
 
 // what we need to send to client
-DomoSchema.statics.toAPI = (doc) => ({
+PostSchema.statics.toAPI = (doc) => ({
     content: doc.content,
 });
 
-const DomoModel = mongoose.model('Domo', DomoSchema);
+const PostModel = mongoose.model('Post', PostSchema);
 
-module.exports = DomoModel;
+module.exports = PostModel;

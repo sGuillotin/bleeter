@@ -109,7 +109,8 @@ const changePassword = async (req, res) => {
       await account.save(); // save temp copy in memory to Mongoose as Mongoose object
   
       // on success
-      return res.status(200).json({ message: `Your password has been updated to ${newPass}` }); //TODO remove before submitting
+      console.log(`Your password has been updated to ${newPass}`); // TODO remove after dev - still unsafe
+      return res.status(200).json({ message: `Your password has been updated` });
       // we don't need to redirect on success - Mongoose has already saved everything we need, 
       // and we don't need to display any of it (unlike the logic of adding a post and
       // then refreshing the list of current posts)

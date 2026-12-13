@@ -3,7 +3,7 @@ const mid = require('./middleware');
 
 const router = (app) => {
     // why not just require them all to be secure? it seems like that's best practice
-    app.get('/getDomos', mid.requiresLogin, controllers.Domo.getDomos);
+    app.get('/getPosts', mid.requiresLogin, controllers.Post.getPosts);
     app.get('/getProfile', mid.requiresLogin, controllers.Account.getProfile);
 
     app.get('/login', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
@@ -13,8 +13,8 @@ const router = (app) => {
     
     app.get('/logout', mid.requiresLogin, controllers.Account.logout);
     
-    app.get('/feed', mid.requiresLogin, controllers.Domo.mainFeedPage);
-    app.post('/feed', mid.requiresLogin, controllers.Domo.makePost);
+    app.get('/feed', mid.requiresLogin, controllers.Post.mainFeedPage);
+    app.post('/feed', mid.requiresLogin, controllers.Post.makePost);
     
     app.get('/profile', mid.requiresSecure, mid.requiresLogin, controllers.Account.profilePage);
     //      profile now requires secure for changePassword to be secure
