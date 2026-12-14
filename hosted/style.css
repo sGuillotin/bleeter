@@ -310,7 +310,7 @@ img.postFace {
     background-color: var(--bleeter-green-dark);
 }
 
-#user, #pass, #pass2 {
+#user, #pass, #pass1, #pass2, #oldPass, #newPass, #postContent {
     text-align: center;
     font-size: 0.95em;
     width: 220px;
@@ -319,7 +319,7 @@ img.postFace {
     border-radius: 6px;
 }
 
-#user:focus, #pass:focus, #pass2:focus {
+#user:focus, #pass:focus, #pass1:focus, #pass2:focus, #oldPass:focus, #newPass:focus, #postContent {
     outline: none;
     box-shadow: 0px 0px 2px 2px var(--bleeter-blue-light);
 }
@@ -394,4 +394,15 @@ h3.emptyPost {
 /* 
 .errorPage p {
     margin-bottom: 20px;
+} */
+
+
+
+/* random quick fixes */
+input#user, input#pass1, input#oldPass {
+    margin-bottom: 5px;
+}
+
+/* input#pass1 {
+    padding: 4px 8px;
 } */
