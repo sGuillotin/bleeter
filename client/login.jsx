@@ -23,10 +23,11 @@ const handleSignup = (e) => {
     helper.hideError();
 
     const username = e.target.querySelector('#user').value;
-    const pass = e.target.querySelector('#pass').value;
+    const displayname = e.target.querySelector('#displayname').value;
+    const pass = e.target.querySelector('#pass1').value;
     const pass2 = e.target.querySelector('#pass2').value;
 
-    if (!username || !pass || !pass2) {
+    if (!username || !displayname || !pass || !pass2) {
         helper.handleError('All fields are required!');
         return false;
     }
@@ -36,7 +37,7 @@ const handleSignup = (e) => {
         return false;
     }
 
-    helper.sendPost(e.target.action, { username, pass, pass2 });
+    helper.sendPost(e.target.action, { username, displayname, pass, pass2 });
     return false;
 };
 
@@ -71,6 +72,8 @@ const SignupWindow = (props) => {
         >
             <label htmlFor="user">Username: </label>
             <input id="user" type="text" name="username" placeholder="username" />
+            <label htmlFor="displayname">Display Name: </label>
+            <input id="displayname" type="text" name="displayname" placeholder="display name" />
             <label htmlFor="pass1">Password: </label>
             <input id="pass1" type="password" name="pass1" placeholder="password" />
             <label htmlFor="pass2">Password: </label>
