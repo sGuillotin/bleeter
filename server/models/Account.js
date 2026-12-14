@@ -34,13 +34,13 @@ const AccountSchema = new mongoose.Schema({
     // default: () => defaultImages[Math.floor(Math.random() * defaultImages.length)]
     default: '/assets/img/sheep-icon.jpeg',
   },
-  // displayName: {
-  //   type: String,
-  //   required: true,
-    // trim: true,
-    // minLength: 1,
-    // maxLength: 30
-  // },
+  displayname: {
+    type: String,
+    required: true,
+    trim: true,
+    minLength: 1,
+    maxLength: 30
+  },
   username: {
     type: String,
     required: true,
@@ -65,7 +65,7 @@ const AccountSchema = new mongoose.Schema({
 // Converts a doc to something we can store in redis later on.
 AccountSchema.statics.toAPI = (doc) => ({
   img: doc.img,
-  // displayName: doc.displayName,
+  displayname: doc.displayname,
   username: doc.username,
   isPremium: doc.isPremium,
   _id: doc._id,

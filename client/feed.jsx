@@ -15,8 +15,15 @@ const handlePost = (e, onPostAdded) => {
         return false;
     }
 
-    helper.sendPost(e.target.action, { content, isPrivate }, onPostAdded);
-    // content.parent = ''; // clear box after submitting? - breaks here
+    // helper.sendPost(e.target.action, { content, isPrivate }, onPostAdded);
+    // just like before, tweak the callback here to include
+    // onPostAdded AND clear the bleet box
+    helper.sendPost(e.target.action, { content, isPrivate }, (result) => {
+        if (!result?.error) {
+            e.target.reset();
+        }
+        onPostAdded();
+    });
     return false;
 };
 
@@ -61,6 +68,7 @@ const PostList = ({posts}) => {
         //      ._id
         //      .img
         //      .username
+        //      .displayname
         return (
             //display author's pfp, format bleet here
             <div key={post._id} className="post">
@@ -70,7 +78,7 @@ const PostList = ({posts}) => {
                     onError={(e) => {e.currentTarget.onerror = null;
                     e.currentTarget.src = '/assets/img/sheep-icon.jpeg';}}/>
                 {/* <h3>{ Author DisplayName and @username }</h3> */}
-                <h3>Display Name</h3>
+                <h3>{post.authorId.displayname}</h3>
                 <h3>@{post.authorId.username}</h3>
                 <h3 className="postContent">{post.content}</h3>
             </div>
@@ -84,6 +92,7 @@ const PostList = ({posts}) => {
     );
 };
 
+
 const AdSlot = ({isPremium}) => {
     // stretch - source from random list of ads - potential data model
     // for now - hardcode prototype
@@ -91,11 +100,21 @@ const AdSlot = ({isPremium}) => {
 
     if(isPremium){
         return (
-            <div>Thank you for being a Premium member!</div>
+            // <div>
+            //     {/* <h3>Thank you for being a Premium member!</h3> */}
+            //     <img src="https://placehold.co/400x200?text=Thank+you+for+being+a+Premium+member!" alt="200x400 Premium Thank You placeholder" />
+            // </div>
+            <div id='adslot'>
+                <img src='/assets/img/banner-logo.png' id='bleeterBanner'></img>
+            </div>
         );
     } else {
         return (
-            <div>Ad here</div>
+            <div id='adslot'>
+                {/* <h3>Sponsor Company</h3> */}
+                <img src="https://placehold.co/400x200?text=Sponsor+Ad+Here" alt="200x400 Ad Here placeholder" />
+                <img src='/assets/img/banner-logo.png' id='bleeterBanner'></img>
+            </div>
         );
     }
     // could also use a ternary operator here but it would make this harder to read for myself

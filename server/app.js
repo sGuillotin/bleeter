@@ -32,7 +32,14 @@ redisClient.connect().then(() => {
     const app = express();
     
     
-    app.use(helmet());
+    // app.use(helmet()); // modify this line to allow Placehold.co
+    app.use(helmet({
+        contentSecurityPolicy: {
+            directives: {
+                imgSrc: ["'self'", 'data:', 'https://placehold.co'],
+            },
+        },
+    }));
     app.use('/assets', express.static(path.resolve(`${__dirname}/../hosted`)));
     app.use(favicon(`${__dirname}/../hosted/img/sheep-icon.jpeg`));
     app.use(compression());

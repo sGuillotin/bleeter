@@ -24,6 +24,10 @@ const router = (app) => {
     //      this now also requires secure bc of changePassword
 
     app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
+
+
+    // 404 route - better than app.get('*'), catches all POTS/GET endpoints
+    app.use(controllers.notFound.notFound);
 };
 
 module.exports = router;

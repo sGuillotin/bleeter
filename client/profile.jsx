@@ -3,14 +3,6 @@ const React = require('react');
 const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
 
-
-const handleLogout = async () => {
-   await fetch('/logout', { method: 'POST' });
-//   window.location.href = '/login';
-//  window.location.href = '/logout';
-};
-
-
 const handlePasswordChange = (e, onPasswordChanged) => {
     e.preventDefault();
     helper.hideError();
@@ -87,7 +79,7 @@ const TogglePremiumButton = (props) => {
             className="button"
             // onClick={(e) => handleTogglePremium(e, props.triggerReload)}
             onClick={() => handleTogglePremium(props.triggerReload)}
-            style={{placeSelf: "center", color: "black"}}
+            // style={{placeSelf: "center", color: "black"}}
             >Toggle Premium!
         </button>
         //  {/* go Basic! // go Premium!  */}
@@ -98,9 +90,11 @@ const TogglePremiumButton = (props) => {
 // const ProfileData = () => {
 const ProfileData = (props) => {
     const [profileData, setData] = useState({
-        img: 'assets/img/bleeter-sheep.png',
-        // displayName: 'M Wazowski',
-        username: 'm-wazowski'
+        img: '/assets/img/bleeter-sheep.png',
+        displayname: '',
+        username: ''
+        // displayname: 'M Wazowski',
+        // username: 'm-wazowski'
     });
 
     // use magic to get data from mongo user data
@@ -126,7 +120,7 @@ const ProfileData = (props) => {
                 style={{ maxWidth: '60px', maxHeight: '60px', width: 'auto', height: 'auto', objectFit: 'contain' }} />
             </div>
             <div id="right" style={{placeSelf: "center left"}}>
-                {/* {profileData.displayName}<br/> */}
+                {profileData.displayname}<br/>
                 @{profileData.username}
             </div>
         </div>
@@ -137,7 +131,7 @@ const PageContent = () => {
     const [reloadData, setReloadData] = useState(false);
 
     return (
-        <div>
+        <div className='profilePage'>
             <div id='profileHeader'>
                 <ProfileData reloadData={reloadData} />
             </div>
@@ -147,14 +141,7 @@ const PageContent = () => {
             <div id='togglePremiumButtonHolder'>
                 <TogglePremiumButton triggerReload={() => setReloadData(!reloadData)} />
             </div>
-            <a className='button' href="/logout" style={{placeSelf: "center"}}>Log out</a>
-            {/* <button
-                type="button"
-                className="button"
-                onClick={handleLogout}
-                style={{placeSelf: "center"}}
-            >Log out
-            </button> */}
+            <a className='button' href="/logout" >Log out</a>
         </div>
     );
 };

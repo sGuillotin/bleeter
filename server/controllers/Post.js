@@ -56,7 +56,7 @@ const getPosts = async (req, res) => {
         // .populate('refField', 'publicFieldA publicFieldB')
         const docs = await Post.find(query)
             .select('content authorId isPrivate')
-            .populate('authorId', 'img username')
+            .populate('authorId', 'img username displayname')
             .sort({ _id: -1 })
             .lean().exec();
         console.log("found docs", docs);
