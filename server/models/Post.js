@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-const _ = require('underscore');
 
 const setContent = (content) => (typeof content === 'string' ? content.trim() : content);
 
