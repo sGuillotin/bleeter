@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const _ = require('underscore');
 
-const setContent = (content) => _.escape(content).trim();
+const setContent = (content) => (typeof content === 'string' ? content.trim() : content);
 
 // best to always either have required or default, but no need for both
 const PostSchema = new mongoose.Schema({
